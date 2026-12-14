@@ -1,5 +1,5 @@
 import { useDB } from "@/contexts/DBContext";
-import styles from "./Timer.module.css";
+import styles from "../Timer.module.css";
 import { formatMilliseconds, getAoX, getBestTime } from "@/utils/time";
 
 function TimeStats() {

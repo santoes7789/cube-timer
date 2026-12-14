@@ -1,10 +1,10 @@
 import { useDB } from "@/contexts/DBContext";
 import Popup from "@/components/Popup";
 import { useRef, useState } from "react";
-import styles from "./Timer.module.css"
+import styles from "../Timer.module.css"
 
 function Sessions() {
-  const [addSessionPopup, setAddSessionPopup] = useState(false);
+  const [addSessionPopup, setAddSessionPopup] = useState<boolean>(false);
   const db = useDB();
   const inputRef = useRef(null);
   return (
@@ -29,7 +29,7 @@ function Sessions() {
         }}>Delete session</a>
       </div>
 
-      <Popup show={addSessionPopup} setShow={setAddSessionPopup}>
+      <Popup show={addSessionPopup} onHide={() => setAddSessionPopup(false)}>
         <div>
           <p>
             New session name:

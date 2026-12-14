@@ -1,8 +1,12 @@
 import { useDB } from "@/contexts/DBContext"
-import styles from "./Timer.module.css";
+import styles from "../Timer.module.css";
 import type { Time } from "@/db/times";
+import TimePopup from "./TimePopup";
+import { useState } from "react";
 
 function TimeList() {
+  const [selectedTime, setSelectedTime] = useState<null | Time>(null);
+
   const db = useDB();
   const times = db.times.toReversed();
   const groups = 12;
@@ -17,7 +21,7 @@ function TimeList() {
           <div className={styles.timesListRow} key={`group-${i}`}>
             {e.map((e) => (
               <a key={e.id} onClick={() => {
-                db.deleteTime(e.id);
+                setSelectedTime(e)
               }}>
                 {e.getFormattedTimeValue()}
               </a>
@@ -25,6 +29,7 @@ function TimeList() {
           </div>
         )}
       </div>
+      <TimePopup onHide={() => setSelectedTime(null)} time={selectedTime} />
     </>
   )
 
