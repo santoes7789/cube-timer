@@ -1,7 +1,9 @@
 import Popup from "@/components/Popup";
+import { useDB } from "@/contexts/DBContext";
 import type { Time } from "@/db/times";
 
 function TimePopup({ onHide, time } : { onHide: () =>void, time: Time}) {
+  const db = useDB();
   if (time === null) return
 
   return (
@@ -12,9 +14,13 @@ function TimePopup({ onHide, time } : { onHide: () =>void, time: Time}) {
         <p>{time.scramble}</p>
 
 
-        <a>Close</a>
-        <div></div>
-        <a>Delete</a>
+        <div className="row-container">
+          <a onClick={onHide}>Close</a>
+          <a onClick={() => {
+            db.deleteTime(time.id)
+            onHide()
+          }}>Delete</a>
+        </div>
       </div>
     </Popup>
   )

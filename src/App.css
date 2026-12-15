@@ -3,3 +3,10 @@
   flex-direction: row;
   justify-content: space-between;
 }
+
+.center-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSettings } from "@/contexts/SettingsContext";
 import { useDB } from "@/contexts/DBContext";
 import styles from "./Timer.module.css";
@@ -9,6 +9,7 @@ import Sessions from "./components/Sessions";
 import { formatMilliseconds } from "@/utils/time";
 import { Alg } from "cubing/alg";
 import { randomScrambleForEvent } from "cubing/scramble";
+import Scramble from "./components/Scramble";
 
 type TimerState = "idle" | "waiting" | "ready" | "running" | "stopped";
 
@@ -79,6 +80,7 @@ function Timer() {
       }
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("keyup", handleKeyUp);
+    randomScrambleForEvent("333").then((alg) => setScramble(alg))
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
@@ -106,7 +108,7 @@ function Timer() {
         </div>
         <div className="row-container">
           <Divider orientation="vertical" />
-          {scramble?.toString()}
+          <Scramble scramble={scramble}/>
           <Divider orientation="vertical" />
           <TimeList />
         </div>

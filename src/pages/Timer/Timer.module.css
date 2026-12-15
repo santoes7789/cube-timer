@@ -38,3 +38,11 @@
 .deleteSession:hover {
   color: var(--warning);
 }
+
+.scramblePreview {
+    transition: transform 0.25s ease;
+    transform-origin: center bottom;
+}
+.scramblePreview:hover {
+    transform : scale(3);
+}
